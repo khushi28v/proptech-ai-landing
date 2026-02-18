@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PropTech AI | Premium Visualization</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Reimagining Property Sales Through Intelligent Experiences.</h1>
+            <p>Transform static property presentations into immersive, AI-powered digital journeys.</p>
+            <a href="#" class="btn">Request Demo</a>
+        </div>
+    </section>
+
+    <section class="overview">
+        <div class="container">
+            <h2>Built for Modern Real Estate Developers</h2>
+            <p>Our platform combines immersive visualization and intelligent analytics to elevate property marketing and
+                sales conversion.</p>
+        </div>
+    </section>
+
+    <section class="benefits">
+        <div class="container">
+            <div class="card">
+                <h3>Immersive Visualization</h3>
+                <p>AI-powered 3D walkthroughs and dynamic staging.</p>
+            </div>
+            <div class="card">
+                <h3>Interactive Sales Tools</h3>
+                <p>Real-time customization and buyer engagement tracking.</p>
+            </div>
+            <div class="card">
+                <h3>Data-Driven Decisions</h3>
+                <p>Actionable insights that convert interest into bookings.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="visual">
+        <div class="container">
+            <h2>Interactive 3D Property Visualization</h2>
+            <p>Enable buyers to explore spaces digitally with immersive walkthroughs and intelligent layout interaction.
+            </p>
+
+            <div class="visual-box">
+                <div class="mock-ui">
+                    <div class="floor-plan"></div>
+                    <div class="controls">
+                        <button onclick="rotateModel()">Rotate</button>
+                        <button onclick="zoomModel()">Zoom</button>
+                        <button onclick="customizeModel()">Customize</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="cta">
+        <div class="container">
+            <h2>Elevate Your Property Sales Strategy</h2>
+            <a href="#" class="btn">Schedule a Consultation</a>
+        </div>
+    </section>
+
+    <script>
+        let rotation = 0;
+        let scale = 1;
+
+        function rotateModel() {
+            const model = document.querySelector('.floor-plan');
+
+            if (rotation === 0) {
+                rotation = 25;     // first click → right
+            } else if (rotation === 25) {
+                rotation = -25;    // second click → left
+            } else {
+                rotation = 0;      // third click → center
+            }
+
+            model.style.transform = `rotateY(${rotation}deg) scale(${scale})`;
+        }
+
+        function zoomModel() {
+            const model = document.querySelector('.floor-plan');
+
+            scale = scale === 1 ? 1.1 : 1;
+
+            model.style.transform = `rotateY(${rotation}deg) scale(${scale})`;
+        }
+
+        function customizeModel() {
+            const model = document.querySelector('.floor-plan');
+
+            if (model.dataset.custom === "true") {
+                model.style.background = "linear-gradient(145deg, #e8e8ed, #dcdce2)";
+                model.dataset.custom = "false";
+            } else {
+                model.style.background = "linear-gradient(145deg, #dcdce2, #cfcfd6)";
+                model.dataset.custom = "true";
+            }
+        }
+
+        const sections = document.querySelectorAll("section");
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                }
+            });
+        }, {
+            threshold: 0.2
+        });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+
+
+</body>
+
+</html>
